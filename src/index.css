@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-viner: "Viner Hand ITC", "Aladin", cursive;
+  --font-current: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #06070b;
+  --color-obsidian-surface: #0b1528;
+  --color-denim: #1b3b6f;
+  --color-denim-deep: #102c52;
+  --color-denim-ink: #679ce0;
+  --color-banana: #ffeb33;
+  --color-banana-hover: #fff480;
+  --color-cutscene-yellow: #fff8b3;
+  --color-silver: #c2c7d1;
+  --color-bronze: #c68b59;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #06070b;
+    color: #f9f8f5;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #ffeb33;
+    outline-offset: 2px;
+  }
+}
+
+.darkness-cursor-active,
+.darkness-cursor-active body {
+  cursor: none;
+}
+
+.darkness-cursor-active [data-testid="photon-wallet"],
+.darkness-cursor-active [data-testid="photon-wallet"] button {
+  cursor: pointer;
+}
+
+@keyframes chimera-spawning-pulse {
+  0%,
+  100% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 1px rgba(255, 235, 51, 0.15));
+  }
+  50% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 6px rgba(255, 235, 51, 0.55));
+  }
+}
+
+.animate-chimera-spawning {
+  animation: chimera-spawning-pulse 2.4s ease-in-out infinite;
+}
+
+/* White USB cord tip nudging horizontally toward the left side of the dead Apple battery */
+@keyframes usb-cord-nudge {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  42% {
+    transform: translateX(7px);
+  }
+  58% {
+    transform: translateX(3px);
+  }
+  78% {
+    transform: translateX(7px);
+  }
+}
+
+.animate-usb-nudge {
+  animation: usb-cord-nudge 1.85s ease-in-out infinite;
+}
+
+/* Subtle internal electrical flow ripple sweeping across the battery shell on charge increase */
+@keyframes battery-electric-ripple-ring {
+  0% {
+    transform: translate(-18%, -50%) scale(0.18, 0.55);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  65% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate(118%, -50%) scale(1.65, 1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes battery-electric-ripple-sweep {
+  0% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(135%);
+    opacity: 0;
+  }
+}
+
+.animate-battery-ripple-ring {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(160, 220, 255, 0.2) 48%,
+    rgba(255, 59, 48, 0.14) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(200, 232, 255, 0.45);
+  animation: battery-electric-ripple-ring 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-battery-ripple-sweep {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 40%,
+    rgba(215, 240, 255, 0.44) 62%,
+    rgba(255, 95, 85, 0.18) 82%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: battery-electric-ripple-sweep 0.88s cubic-bezier(0.25, 0.9, 0.35, 1) 0.12s forwards;
+}
+
+/* Electric flicker-on animation for "Let here be light" CTA 2s after plugging in */
+@keyframes light-flicker-on {
+  0% {
+    opacity: 0;
+    filter: brightness(0.4);
+  }
+  12% {
+    opacity: 0.92;
+    filter: brightness(1.25);
+  }
+  20% {
+    opacity: 0.14;
+    filter: brightness(0.5);
+  }
+  34% {
+    opacity: 0.85;
+    filter: brightness(1.18);
+  }
+  44% {
+    opacity: 0.25;
+    filter: brightness(0.6);
+  }
+  58% {
+    opacity: 1;
+    filter: brightness(1.22);
+  }
+  70% {
+    opacity: 0.62;
+    filter: brightness(0.85);
+  }
+  84% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-light-flicker-on {
+  animation: light-flicker-on 0.5s steps(1, end) forwards;
+  animation-timing-function: linear;
+}
+
+/* Apple iOS/macOS-style compact battery shell & exact 1%-area red hint */
+.apple-battery-shell {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", var(--font-sans);
+}
+
+.apple-battery-fill-red {
+  background: #ff3b30;
+  box-shadow: 0 0 2px rgba(255, 59, 48, 0.55);
+}
+
+/* Electrified current typography + lub-dub heartbeat flicker for Stretch Tier phrase */
+@keyframes electric-current-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
+@keyframes heartbeat-electric-flicker {
+  0% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 2px rgba(103, 184, 255, 0.15));
+  }
+  6% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 12px rgba(110, 208, 255, 0.95))
+      drop-shadow(0 0 22px rgba(255, 235, 51, 0.55));
+  }
+  9% {
+    opacity: 0.52;
+    filter: drop-shadow(0 0 4px rgba(110, 208, 255, 0.55));
+  }
+  12% {
+    opacity: 0.98;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85))
+      drop-shadow(0 0 12px rgba(110, 208, 255, 0.9));
+  }
+  18% {
+    opacity: 0.22;
+    filter: drop-shadow(0 0 3px rgba(103, 184, 255, 0.22));
+  }
+  24% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 14px rgba(110, 208, 255, 0.95))
+      drop-shadow(0 0 26px rgba(255, 235, 51, 0.72));
+  }
+  28% {
+    opacity: 0.58;
+    filter: drop-shadow(0 0 5px rgba(130, 212, 255, 0.6));
+  }
+  32% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.92))
+      drop-shadow(0 0 14px rgba(110, 208, 255, 0.9))
+      drop-shadow(0 0 24px rgba(255, 235, 51, 0.65));
+  }
+  39% {
+    opacity: 0.42;
+    filter: drop-shadow(0 0 4px rgba(110, 208, 255, 0.4));
+  }
+  48% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 2px rgba(103, 184, 255, 0.14));
+  }
+  92% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 2px rgba(103, 184, 255, 0.14));
+  }
+  100% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 2px rgba(103, 184, 255, 0.14));
+  }
+}
+
+@keyframes electric-arc-jitter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(0.75px, -0.55px, 0);
+  }
+  40% {
+    transform: translate3d(-0.7px, 0.45px, 0);
+  }
+  60% {
+    transform: translate3d(0.6px, 0.55px, 0);
+  }
+  80% {
+    transform: translate3d(-0.65px, -0.45px, 0);
+  }
+}
+
+@keyframes electric-wire-surge {
+  0%,
+  48%,
+  100% {
+    stroke-dashoffset: 180;
+    opacity: 0.16;
+  }
+  7% {
+    stroke-dashoffset: 96;
+    opacity: 1;
+  }
+  18% {
+    stroke-dashoffset: 62;
+    opacity: 0.28;
+  }
+  26% {
+    stroke-dashoffset: 4;
+    opacity: 1;
+  }
+  38% {
+    stroke-dashoffset: -38;
+    opacity: 0.45;
+  }
+}
+
+.electrified-heartbeat-shell {
+  animation: heartbeat-electric-flicker 1.26s linear infinite;
+  will-change: opacity, filter;
+}
+
+.electrified-stretch-btn:hover .electrified-heartbeat-shell,
+.electrified-stretch-btn:focus-visible .electrified-heartbeat-shell,
+.electrified-stretch-btn[aria-expanded="true"] .electrified-heartbeat-shell {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 14px rgba(120, 212, 255, 0.95))
+    drop-shadow(0 0 22px rgba(255, 235, 51, 0.65));
+}
+
+.electrified-current-text {
+  font-family: var(--font-current);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  background-image: linear-gradient(
+    98deg,
+    #78c8ff 0%,
+    #e8f8ff 16%,
+    #ffffff 28%,
+    #ffeb33 42%,
+    #9ce0ff 56%,
+    #ffffff 72%,
+    #ffeb33 86%,
+    #78c8ff 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: electric-current-flow 1.65s linear infinite;
+}
+
+.electrified-current-arc-aura {
+  font-family: var(--font-current);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  color: rgba(145, 224, 255, 0.9);
+  filter: url(#electric-current-arc) drop-shadow(0 0 5px rgba(120, 212, 255, 0.95));
+  animation: electric-arc-jitter 0.22s steps(2, end) infinite;
+}
+
+.electrified-wire-path {
+  stroke-dasharray: 62 118;
+  animation: electric-wire-surge 1.26s linear infinite;
+}
+
+/* Sleek frosted-glass shimmer & subtle swipe-left flicker affordance for Hero product showcase */
+@keyframes glass-swipe-sheen-left {
+  0% {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.42;
+  }
+  72% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glass-swipe-sheen-right {
+  0% {
+    transform: translateX(-130%) skewX(18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.42;
+  }
+  72% {
+    transform: translateX(140%) skewX(18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(140%) skewX(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glass-edge-flicker {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  16% {
+    opacity: 0.36;
+  }
+  24% {
+    opacity: 0.94;
+  }
+  42% {
+    opacity: 0.52;
+  }
+  68% {
+    opacity: 0.38;
+  }
+}
+
+.animate-glass-sheen-left {
+  animation: glass-swipe-sheen-left 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-glass-sheen-right {
+  animation: glass-swipe-sheen-right 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-glass-edge-flicker {
+  animation: glass-edge-flicker 2.8s ease-in-out infinite;
+}
+

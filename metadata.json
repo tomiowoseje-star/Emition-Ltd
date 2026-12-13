@@ -1,0 +1,6 @@
+{
+  "name": "ABC — Manchester",
+  "description": "Let there be light. Direct local service and consultation in Manchester. Call 07597794912.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
