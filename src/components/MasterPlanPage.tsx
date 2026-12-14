@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assets';
 import {
   BUSINESS_DETAILS,
   formatMailtoHref,
@@ -149,7 +150,9 @@ export function MasterPlanPage({
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-sm border border-[#234C87]/65 bg-[#0B1528]/75">
               <SafeImage
-                src="/src/assets/images/emition_electron_grid_1795901677238.jpg"
+                src={resolveAssetUrl(
+                  'src/assets/images/emition_electron_grid_1795901677238.jpg',
+                )}
                 alt="Modular solid-state energy storage modules and copper voltage busbars with glowing yellow photon pathways"
                 className="aspect-[16/10] w-full object-cover"
               />

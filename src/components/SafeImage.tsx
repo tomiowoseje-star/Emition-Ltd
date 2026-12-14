@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface SafeImageProps {
   src: string;
@@ -47,9 +48,11 @@ export function SafeImage({
     );
   }
 
+  const resolvedSrc = resolveAssetUrl(src);
+
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"

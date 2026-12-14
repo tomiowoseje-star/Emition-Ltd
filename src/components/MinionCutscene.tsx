@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { resolveAssetUrl } from '../utils/assets';
 import {
   CUTSCENE_PEAK_YELLOW_START_MS,
   CUTSCENE_TOTAL_MS,
@@ -32,8 +33,9 @@ interface MinionCutsceneProps {
   onComplete: () => void;
 }
 
-const AERIAL_IMAGE_SRC =
-  '/src/assets/images/manchester_500m_aerial_1795885239211.jpg';
+const AERIAL_IMAGE_SRC = resolveAssetUrl(
+  'src/assets/images/manchester_500m_aerial_1795885239211.jpg',
+);
 
 const PIXEL_W = 1200;
 const PIXEL_H = 676;

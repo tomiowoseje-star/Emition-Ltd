@@ -1,3 +1,4 @@
+import { resolveAssetUrl } from '../utils/assets';
 import { BUSINESS_DETAILS } from '../utils/business';
 import { EmitionWordmark } from './EmitionWordmark';
 import { SafeImage } from './SafeImage';
@@ -18,7 +19,9 @@ export function AboutSection({ onOpenMission }: AboutSectionProps) {
           <div className="lg:col-span-6">
             <div className="h-full overflow-hidden rounded-sm border border-white/10 bg-[#07090F]/80">
               <SafeImage
-                src="/src/assets/images/emition_piccadilly_charging_1795901677749.jpg"
+                src={resolveAssetUrl(
+                  'src/assets/images/emition_piccadilly_charging_1795901677749.jpg',
+                )}
                 alt="Portable denim-blue battery unit charging a smartphone in a Manchester Piccadilly concourse setting"
                 className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
               />

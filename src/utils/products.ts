@@ -1,3 +1,4 @@
+import { resolveAssetUrl } from './assets';
 import { BUSINESS_DETAILS, type ServiceOption } from './business';
 
 export type ProductCategoryId =
@@ -91,7 +92,9 @@ export const PRODUCTS: readonly ProductItem[] = [
     tierLabel: 'Flagship',
     specNote: '2 m extended magnetic wireless charging conduit — our flagship everyday electron link.',
     alt: 'Energy Conduit (MagSafe Charger 2m) precision silver and white magnetic disc with extended braided USB-C cable on dark slate',
-    imageSrc: '/src/assets/images/product_magsafe_charger_1m_1795927280040.jpg',
+    imageSrc: resolveAssetUrl(
+      'src/assets/images/product_magsafe_charger_1m_1795927280040.jpg',
+    ),
   },
   {
     id: 'belkin-boostcharge-slim-5k-stand',
@@ -105,7 +108,9 @@ export const PRODUCTS: readonly ProductItem[] = [
     tierLabel: 'Magnetic 5K with Stand',
     specNote: '5,000 mAh magnetic snap-on pack with integrated metal kickstand for untethered evening power.',
     alt: 'Force Field (Belkin BoostCharge Slim Magnetic Power Bank 5K with Stand) upright on dark slate with metal kickstand deployed',
-    imageSrc: '/src/assets/images/product_belkin_5k_stand_1795927281883.jpg',
+    imageSrc: resolveAssetUrl(
+      'src/assets/images/product_belkin_5k_stand_1795927281883.jpg',
+    ),
   },
   {
     id: 'nimble-champ-stretch-10k-charger',
@@ -120,7 +125,9 @@ export const PRODUCTS: readonly ProductItem[] = [
     specNote:
       'Built for supporters backing Emition at a deeper level — every Stretch Tier unit puts more momentum directly behind Manchester evening power coverage and our Master Plan, alongside an integrated-cable 10K pack.',
     alt: 'The Nexus (Nimble Champ Stretch 10K Charger) compact charcoal power bank with integrated braided USB-C cable on dark obsidian slate',
-    imageSrc: '/src/assets/images/product_nimble_champ_10k_1795988123724.jpg',
+    imageSrc: resolveAssetUrl(
+      'src/assets/images/product_nimble_champ_10k_1795988123724.jpg',
+    ),
   },
 ] as const;
 

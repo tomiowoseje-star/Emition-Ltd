@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assets';
 import {
   BUSINESS_DETAILS,
   formatMailtoHref,
@@ -125,7 +126,9 @@ export function MissionPage({
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-sm border border-[#234C87]/65 bg-[#0B1528]/75">
               <SafeImage
-                src="/src/assets/images/emition_piccadilly_charging_1795901677749.jpg"
+                src={resolveAssetUrl(
+                  'src/assets/images/emition_piccadilly_charging_1795901677749.jpg',
+                )}
                 alt="Portable denim-blue battery unit charging a smartphone in a Manchester Piccadilly concourse setting"
                 className="aspect-[16/10] w-full object-cover"
               />
